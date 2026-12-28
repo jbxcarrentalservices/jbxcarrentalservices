@@ -1,1656 +1,635 @@
-let gallery = [];
-let currentImage = 0;
+<!DOCTYPE html>
+<html lang="en">
 
-function openPopup(car){
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    if(car=="vios"){
+<title>JBX Car Rental Services | Self-Drive Car Rental in Taguig City</title>
 
-        gallery=[
-            "Images/vios1.jpg",
-            "Images/vios2.jpg",
-            "Images/vios3.jpg",
-            "Images/vios4.jpg",
-            "Images/vios5.jpg",
-            "Images/vios6.jpg",
-            "Images/vios7.jpg"
-        ];
+<meta name="description" content="Affordable self-drive car rental in Taguig City. Rent Toyota Vios and Mitsubishi Xpander for daily, weekly, and monthly rentals. Fast booking and reliable service.">
 
-    }
+<meta name="keywords" content="car rental Taguig, self drive car rental, Toyota Vios rental, Mitsubishi Xpander rental, JBX Car Rental Services">
 
-    if(car=="xpander"){
+<meta name="author" content="JBX Car Rental Services">
+<meta name="robots" content="index, follow">
 
-        gallery=[
-            "Images/xpander-actual-1.jpg",
-            "Images/xpander-actual-2.jpg",
-            "Images/xpander-actual-3.jpg",
-            "Images/xpander-actual-4.jpg",
-            "Images/xpander-actual-5.jpg",
-            "Images/xpander-actual-6.jpg"
-        ];
+<!-- Canonical URL -->
+<link rel="canonical" href="https://jbxcarrental.com/">
 
-    }
+<!-- Google Search Console Verification -->
+<meta name="google-site-verification" content="TubkxicVUrl4Qqu9Tv1fEUTFy9P_3i3DU2ZyUc9T1LQ">
 
-    currentImage=0;
+<!-- Open Graph / Facebook -->
+<meta property="og:title" content="JBX Car Rental Services | Self-Drive Car Rental in Taguig City">
+<meta property="og:description" content="Reliable and affordable self-drive car rental in Taguig City.">
+<meta property="og:url" content="https://jbxcarrental.com/">
+<meta property="og:image" content="https://jbxcarrental.com/Images/logo.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JBX Car Rental Services">
 
-    document.getElementById("popupImage").src=gallery[currentImage];
+<link rel="stylesheet" href="style.css">
 
-    createThumbnails();
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
-    document.getElementById("carPopup").style.display="flex";
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
 
+<link rel="icon" type="image/png" href="Images/logo.png">
+
+<!-- Local Business Structured Data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "AutoRental",
+  "name": "JBX Car Rental Services",
+  "url": "https://jbxcarrental.com/",
+  "image": "https://jbxcarrental.com/Images/logo.png",
+  "telephone": "+63 909 169 5108",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Taguig City",
+    "addressRegion": "Metro Manila",
+    "addressCountry": "PH"
+  },
+  "sameAs": [
+    "https://www.facebook.com/JBXCarRentalServices"
+  ]
 }
+</script>
+
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+
+fbq('init', '1411046904456190');
+fbq('track', 'PageView');
+</script>
+
+<noscript>
+<img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1411046904456190&ev=PageView&noscript=1"/>
+</noscript>
+<!-- End Meta Pixel Code -->
+
+</head>
+  
+<body>
+
+<header>
+
+<div class="logo">
+<img src="Images/logo.png">
+</div>
+
+<div class="menu-toggle">
+    <i class="fa-solid fa-bars"></i>
+</div>
+  
+<nav>
+
+<a href="#">HOME</a>
+<a href="#cars">OUR CARS</a>
+<a href="#cars">RATES</a>
+<a href="#reviews">REVIEWS</a>
+<a href="#requirements">REQUIREMENTS</a>
+<a href="#location">LOCATION</a>
+<a href="#faq">FAQ</a>
+<a href="#contact">CONTACT</a>
+
+</nav>
+
+<a class="book-btn" href="booking.html">
+    <i class="fa-solid fa-file-invoice-dollar"></i>
+    GET A QUOTE
+</a>
+
+</header>
+
+<section class="hero">
+
+<div class="hero-left">
+
+<h3>RELIABLE. AFFORDABLE.</h3>
+
+<h1>SELF-DRIVE<br>CAR RENTAL</h1>
+
+<p>Your journey, your way.<br>
+Drive with confidence.</p>
+
+<div class="buttons">
+
+<a class="call-btn" href="tel:09091695108">
+<i class="fa-solid fa-phone"></i>
+CALL NOW
+</a>
+
+<a class="msg-btn"
+href="https://m.me/61573909944124"
+target="_blank">
+<i class="fa-brands fa-facebook-messenger"></i>
+MESSAGE US
+</a>
+
+</div>
+
+<h2>
+
+0909 169 5108 |
+0928 542 8022
+
+</h2>
+
+</div>
+
+</section>
+
+<section id="cars" class="cars">
+
+<h2>OUR CARS</h2>
+
+<p>Well-maintained. Clean. Ready for your next adventure.</p>
+
+<div class="car-grid">
+
+<div class="car-card">
+
+<img src="Images/vios.png">
+
+<div class="info">
+
+<h3>TOYOTA</h3>
+
+<h1>VIOS</h1>
+
+<h4>XLE AT</h4>
+
+<ul>
+
+<li><i class="fa-solid fa-users"></i> 5 Seater</li>
+
+<li><i class="fa-solid fa-gear"></i> Automatic</li>
+
+<li><i class="fa-solid fa-gas-pump"></i> Gasoline</li>
+
+</ul>
+
+<div class="price">
+
+₱1,800 / 24HRS
+
+</div>
+
+<button class="view-btn" onclick="openPopup('vios')">
+    View Actual Car
+</button>
+
+</div>
+
+</div>
+
+<div class="car-card">
+
+<img src="Images/xpander-gray.png">
+
+<div class="info">
+
+<h3>MITSUBISHI</h3>
+
+<h1>XPANDER</h1>
+
+<h4>GLX AT</h4>
+
+<ul>
+
+<li><i class="fa-solid fa-users"></i> 7 Seater</li>
+
+<li><i class="fa-solid fa-gear"></i> Automatic</li>
+
+<li><i class="fa-solid fa-gas-pump"></i> Gasoline</li>
+
+</ul>
+
+<div class="price">
+
+₱2,500 / 24HRS
+
+</div>
+
+<button class="view-btn" onclick="openPopup('xpander')">
+    View Actual Car
+</button>
+  
+</div>
+
+</div>
+
+</div>
+
+<p class="note">
+Rates may vary on holidays and long-term rentals.
+</p>
+
+</section>
+
+<section class="features">
+
+<div>
+
+<h3>WELL-MAINTAINED</h3>
+
+<p>Our cars are regularly serviced for your safety.</p>
+
+</div>
+
+<div>
+
+<h3>AFFORDABLE RATES</h3>
+
+<p>Quality cars at competitive prices.</p>
+
+</div>
+
+<div>
+
+<h3>FLEXIBLE RENTAL</h3>
+
+<p>Daily, weekly and monthly rentals available.</p>
+
+</div>
+
+<div>
+
+<h3>EXCELLENT SERVICE</h3>
+
+<p>We prioritize your comfort and satisfaction.</p>
+
+</div>
+
+</section>
 
 
-function createThumbnails(){
+<section id="reviews" class="reviews">
 
-    let container=document.getElementById("galleryThumbnails");
+    <div class="reviews-header">
+        <span class="reviews-eyebrow">CUSTOMER REVIEWS</span>
+        <h2>What Our Customers Say</h2>
+        <p>Real experiences from customers who rented with JBX Car Rental Services.</p>
+    </div>
 
-    if(!container){
+    <div class="reviews-summary">
+        <div class="reviews-rating">
+            <strong id="averageRating">5.0</strong>
+            <div class="stars" id="averageStars" aria-label="5 out of 5 stars">★★★★★</div>
+            <span><span id="reviewCount">0</span> customer reviews</span>
+        </div>
+    </div>
 
-        container=document.createElement("div");
+<div id="reviewList" class="review-grid"></div>
 
-        container.id="galleryThumbnails";
+<button
+    type="button"
+    id="viewAllReviewsBtn"
+    class="view-all-reviews-btn"
+>
+    View All Reviews
+</button>
 
-        container.style.display="flex";
-        container.style.justifyContent="center";
-        container.style.alignItems="center";
-        container.style.gap="8px";
-        container.style.marginTop="15px";
-        container.style.flexWrap="wrap";
-        container.style.maxWidth="900px";
-        container.style.marginLeft="auto";
-        container.style.marginRight="auto";
 
-        document.getElementById("popupImage").parentElement.appendChild(container);
+<div
+    id="allReviewsModal"
+    class="all-reviews-modal"
+    aria-hidden="true"
+>
+    <div class="all-reviews-modal-content">
 
+        <button
+            type="button"
+            class="all-reviews-close"
+            aria-label="Close reviews"
+        >
+            &times;
+        </button>
+
+        <h3>All Customer Reviews</h3>
+
+        <div
+            id="allReviewList"
+            class="all-review-grid"
+        ></div>
+
+    </div>
+</div>
+  
+    <div id="reviewFormWrap" class="review-form-wrap" aria-hidden="true">
+        <div class="review-form-card">
+            <button type="button" class="review-form-close" onclick="closeReviewForm()" aria-label="Close">&times;</button>
+           <h3>Thank You for Choosing JBX!</h3>
+
+<p>
+    We'd love to hear about your rental experience.
+    Your feedback helps us improve our service and serve
+    our customers better.
+</p>
+
+<p class="review-note">
+    Your review will be checked before it appears publicly.
+</p>
+
+            <form id="reviewForm">
+                <p class="review-note">Your name will be verified from your completed JBX booking.</p>
+
+                <label>Your Rating</label>
+                <div class="rating-picker" role="radiogroup" aria-label="Choose your rating">
+                    <button type="button" data-rating="1" aria-label="1 star">★</button>
+                    <button type="button" data-rating="2" aria-label="2 stars">★</button>
+                    <button type="button" data-rating="3" aria-label="3 stars">★</button>
+                    <button type="button" data-rating="4" aria-label="4 stars">★</button>
+                    <button type="button" data-rating="5" aria-label="5 stars">★</button>
+                </div>
+                <input type="hidden" id="reviewRating" name="rating" value="5">
+
+                <label for="reviewText">Your Review</label>
+                <textarea id="reviewText" name="review" rows="5" maxlength="500" placeholder="Tell us about your rental experience..." required></textarea>
+
+                <label class="review-consent" for="reviewPublishConsent" style="display:flex;align-items:flex-start;gap:10px;margin:16px 0;line-height:1.5;cursor:pointer">
+                    <input type="checkbox" id="reviewPublishConsent" name="publishConsent" style="width:18px;height:18px;flex:0 0 18px;margin-top:3px">
+                    <span><strong>Optional — publication permission:</strong> I agree that JBX Car Rental Services may publish my review on its website together with my name. I understand I can submit my review without agreeing to publication.</span>
+                </label>
+
+                <button type="submit" class="submit-review-btn">Submit Review</button>
+                <p id="reviewFormMessage" class="review-form-message" role="status"></p>
+            </form>
+        </div>
+    </div>
+
+</section>
+
+<section id="requirements" class="requirements">
+
+<div>
+
+<h2>RENTAL REQUIREMENTS</h2>
+
+<ul>
+
+<li>✔ Valid Driver's License (1+ year)</li>
+
+<li>✔ Valid Government ID</li>
+
+<li>✔ Proof of Billing</li>
+
+<li>✔ Signed Rental Agreement</li>
+
+</ul>
+
+</div>
+
+<div>
+
+<h2>WHY CHOOSE JBX?</h2>
+
+<ul>
+
+<li>✔ Clean and comfortable units</li>
+
+<li>✔ Affordable daily rates</li>
+
+<li>✔ Easy booking process</li>
+
+<li>✔ Trusted by our customers</li>
+
+</ul>
+
+</div>
+
+</section>
+
+<section id="location" class="location">
+
+<div>
+
+<h2>OUR LOCATION</h2>
+
+<p>
+
+Bagong Tanyag, Taguig City<br>
+
+Metro Manila, Philippines
+
+</p>
+
+<a href="https://www.google.com/maps/place/Jbx+car+rental+services/@14.4772583,121.0455157,17z/data=!3m1!4b1!4m6!3m5!1s0x3397cfe5e5fcf75b:0x3cc5e50c0cea4dde!8m2!3d14.4772583!4d121.0480906!16s%2Fg%2F11mdb9g_s7?entry=ttu&g_ep=EgoyMDI2MDgwMi4wIKXMDSoASAFQAw%3D%3D"
+   target="_blank"
+   rel="noopener noreferrer">
+    VIEW ON GOOGLE MAPS
+</a>
+
+</div>
+
+<div>
+
+<img src="Images/map.png">
+
+</div>
+
+</section>
+
+<section id="faq" class="faq">
+
+<h2>Frequently Asked Questions</h2>
+
+<div class="faq-item">
+<button class="faq-question">
+<span>What are the requirements to rent a vehicle?</span>
+<i class="fa-solid fa-plus"></i>
+
+</button>
+<div class="faq-answer">
+<p>
+A valid driver's license (held for at least 1 year) and LTO portal QR code, one valid government-issued ID, proof of billing with same address to valid ID, and a signed rental agreement.
+</p>
+</div>
+</div>
+
+<div class="faq-item">
+<button class="faq-question">
+<span>Is there a security deposit?</span>
+<i class="fa-solid fa-plus"></i>
+
+</button>
+<div class="faq-answer">
+<p>
+Yes. A refundable security deposit is required before vehicle release if the rental days exceed 10 days. The amount depends on the vehicle.
+</p>
+</div>
+</div>
+
+<div class="faq-item">
+<button class="faq-question">
+<span>Can I drive outside Metro Manila?</span>
+<i class="fa-solid fa-plus"></i>
+
+</button>
+<div class="faq-answer">
+<p>
+Yes. Provincial trips are allowed with prior approval. Please inform us of your destination during booking. Sea travel is strictly prohibited.
+</p>
+</div>
+</div>
+
+<div class="faq-item">
+<button class="faq-question">
+<span>What payment methods do you accept?</span>
+<i class="fa-solid fa-plus"></i>
+
+</button>
+<div class="faq-answer">
+<p>
+We accept cash, bank transfer and GCash.
+</p>
+</div>
+</div>
+
+<div class="faq-item">
+<button class="faq-question">
+<span>How do I reserve a vehicle?</span>
+<i class="fa-solid fa-plus"></i>
+
+</button>
+<div class="faq-answer">
+<p>
+Simply click the Get a Quote button to check rental rates and availability, or send us a message through Facebook Messenger.
+</p>
+</div>
+</div>
+
+</section>
+
+  <section class="contact-cta">
+
+<h2>Still Have Questions?</h2>
+
+<p>
+We're happy to help! Contact us anytime and we'll respond as soon as possible.
+</p>
+
+<div class="cta-buttons">
+
+<a href="tel:09091695108" class="cta-call">
+
+<i class="fa-solid fa-phone"></i>
+
+Call Us
+
+</a>
+
+<a href="https://m.me/61573909944124" target="_blank" class="cta-message">
+
+<i class="fa-brands fa-facebook-messenger"></i>
+
+Message Us
+
+</a>
+
+<a href="booking.html" class="cta-book">
+    <i class="fa-solid fa-file-invoice-dollar"></i>
+    Get a Quote
+</a>
+
+</div>
+
+</section>
+  
+<footer>
+
+<p>
+
+© 2026 JBX Car Rental Services.<br>
+
+All Rights Reserved.
+
+</p>
+
+<div>
+
+Follow us
+
+<a href="https://www.facebook.com/JBXCarRentalServices"
+   target="_blank"
+   rel="noopener noreferrer">
+
+<i class="fa-brands fa-facebook"></i>
+
+</a>
+
+</div>
+
+</footer>
+
+  <!-- Vehicle Popup -->
+
+<div id="carPopup" class="popup">
+
+    <span class="close">&times;</span>
+
+    <span class="prev" onclick="changeImage(-1)">&#10094;</span>
+
+    <img id="popupImage" src="" alt="Vehicle">
+
+    <span class="next" onclick="changeImage(1)">&#10095;</span>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="script.js"></script>
+
+<!-- Floating Messenger Button -->
+
+<a href="https://m.me/61573909944124"
+   class="floating-chat"
+   target="_blank">
+
+    <i class="fa-brands fa-facebook-messenger"></i>
+
+</a>
+
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0b2258d4463b4340ba9eca114aa6384b"}'></script><!-- End Cloudflare Web Analytics -->
+  
+
+<!-- Meta Pixel Event Tracking -->
+<script>
+document.addEventListener('click', function(event) {
+    const link = event.target.closest('a');
+    if (!link || typeof fbq !== 'function') return;
+
+    const href = link.getAttribute('href') || '';
+
+    // Booking intent
+    if (href === 'booking.html') {
+        fbq('track', 'Lead');
     }
 
-    container.innerHTML="";
-
-    gallery.forEach((image,index)=>{
-
-        let thumbnail=document.createElement("img");
-
-        thumbnail.src=image;
-
-        thumbnail.style.width="75px";
-        thumbnail.style.height="55px";
-        thumbnail.style.objectFit="cover";
-        thumbnail.style.borderRadius="6px";
-        thumbnail.style.cursor="pointer";
-        thumbnail.style.border="2px solid transparent";
-        thumbnail.style.transition="0.2s";
-
-        if(index===currentImage){
-
-            thumbnail.style.border="2px solid #ffffff";
-            thumbnail.style.opacity="1";
-
-        }else{
-
-            thumbnail.style.opacity="0.6";
-
-        }
-
-        thumbnail.onclick=function(){
-
-            currentImage=index;
-
-            document.getElementById("popupImage").src=gallery[currentImage];
-
-            createThumbnails();
-
-        };
-
-        thumbnail.onmouseover=function(){
-
-            thumbnail.style.opacity="1";
-
-        };
-
-        thumbnail.onmouseout=function(){
-
-            if(index!==currentImage){
-
-                thumbnail.style.opacity="0.6";
-
-            }
-
-        };
-
-        container.appendChild(thumbnail);
-
-    });
-
-}
-
-
-function changeImage(direction){
-
-    currentImage+=direction;
-
-    if(currentImage<0){
-
-        currentImage=gallery.length-1;
-
+    // Messenger contact intent
+    if (href.includes('m.me/61573909944124')) {
+        fbq('track', 'Contact');
     }
 
-    if(currentImage>=gallery.length){
-
-        currentImage=0;
-
+    // Phone contact intent
+    if (href.startsWith('tel:')) {
+        fbq('track', 'Contact');
     }
-
-    document.getElementById("popupImage").src=gallery[currentImage];
-
-    createThumbnails();
-
-}
-
-
-document.querySelector(".close").onclick=function(){
-
-    document.getElementById("carPopup").style.display="none";
-
-};
-
-
-window.onclick=function(event){
-
-    if(event.target==document.getElementById("carPopup")){
-
-        document.getElementById("carPopup").style.display="none";
-
-    }
-
-};
-
-
-const menuToggle =
-    document.querySelector(".menu-toggle");
-
-const nav =
-    document.querySelector("nav");
-
-
-if(menuToggle && nav){
-
-    menuToggle.addEventListener("click", function(){
-
-        nav.classList.toggle("active");
-
-    });
-
-
-    nav.querySelectorAll("a").forEach(link => {
-
-        link.addEventListener("click", function(){
-
-            nav.classList.remove("active");
-
-        });
-
-    });
-
-}
-
-const faqs=document.querySelectorAll(".faq-question");
-
-
-faqs.forEach(question=>{
-
-    question.addEventListener("click",()=>{
-
-        const item=question.parentElement;
-
-        item.classList.toggle("active");
-
-    });
-
 });
-
-/* ================================
-   CUSTOMER REVIEWS
-================================ */
-
-const REVIEW_SUPABASE_URL = "https://ihfqzaavryfpckurahrf.supabase.co";
-const REVIEW_SUPABASE_KEY = "sb_publishable_w2ifTQcvTlUrCUfCB2lALg_s1asxDsI";
-const reviewDb = window.supabase.createClient(REVIEW_SUPABASE_URL, REVIEW_SUPABASE_KEY);
-let activeReviewToken = null;
-
-/* LOAD ONLY APPROVED REVIEWS */
-async function loadReviews(){
-    try{
-        const {data,error}=await reviewDb
-            .from("customer_reviews")
-            .select("customer_name,rating,review_text,created_at")
-            .eq("status","approved")
-            .order("created_at",{ascending:false});
-        if(error) throw error;
-        displayReviews((data||[]).map(r=>({
-            name:r.customer_name,
-            rating:r.rating,
-            review:r.review_text,
-            date:r.created_at
-        })));
-    }catch(error){
-        console.error("Error loading approved reviews:",error);
-    }
-}
-
-/* DISPLAY REVIEWS — preserves the existing cards, see-more and all-reviews modal */
-function displayReviews(reviews){
-    const container=document.getElementById("reviewList");
-    const allReviewsContainer=document.getElementById("allReviewList");
-    const viewAllButton=document.getElementById("viewAllReviewsBtn");
-    if(!container)return;
-    container.innerHTML="";
-    if(allReviewsContainer)allReviewsContainer.innerHTML="";
-    if(!reviews.length){
-        updateReviewSummary([]);
-        if(viewAllButton)viewAllButton.style.display="none";
-        return;
-    }
-    reviews.forEach(review=>{
-        const rating=Math.min(5,Math.max(1,Number(review.rating)));
-        const stars="★".repeat(rating)+"☆".repeat(5-rating);
-        const date=review.date?new Date(review.date).toLocaleDateString("en-PH",{year:"numeric",month:"short",day:"numeric"}):"";
-        const reviewHTML=`
-            <div class="review-stars">${stars}</div>
-            <h4>${escapeHTML(review.name)}</h4>
-            <div class="verified-rental">✓ Verified Rental</div>
-            <p class="review-text review-text-collapsed">${escapeHTML(review.review)}</p>
-            <button type="button" class="see-more-review">See more</button>
-            <small>${date}</small>`;
-        const card=document.createElement("div");
-        card.className="review-card";
-        card.innerHTML=reviewHTML;
-        container.appendChild(card);
-        if(allReviewsContainer){
-            const allCard=document.createElement("div");
-            allCard.className="review-card";
-            allCard.innerHTML=reviewHTML;
-            allReviewsContainer.appendChild(allCard);
-        }
-    });
-    if(viewAllButton)viewAllButton.style.display=reviews.length>6?"block":"none";
-    updateReviewSummary(reviews);
-    requestAnimationFrame(()=>{
-        document.querySelectorAll("#reviewList .review-card").forEach(card=>{
-            const reviewText=card.querySelector(".review-text");
-            const seeMoreButton=card.querySelector(".see-more-review");
-            if(!reviewText||!seeMoreButton)return;
-            card.classList.toggle("has-long-review",reviewText.scrollHeight>reviewText.clientHeight+2);
-        });
-    });
-}
-
-function updateReviewSummary(reviews){
-    const ratingElement=document.getElementById("averageRating");
-    const starsElement=document.getElementById("averageStars");
-    const countElement=document.getElementById("reviewCount");
-    if(!ratingElement||!starsElement||!countElement)return;
-    if(!reviews.length){
-        ratingElement.textContent="0.0";
-        starsElement.textContent="☆☆☆☆☆";
-        starsElement.setAttribute("aria-label","No reviews yet");
-        countElement.textContent="0";
-        return;
-    }
-    const average=reviews.reduce((sum,r)=>sum+Number(r.rating),0)/reviews.length;
-    ratingElement.textContent=average.toFixed(1);
-    const rounded=Math.round(average);
-    starsElement.textContent="★".repeat(rounded)+"☆".repeat(5-rounded);
-    starsElement.setAttribute("aria-label",average.toFixed(1)+" out of 5 stars");
-    countElement.textContent=String(reviews.length);
-}
-
-function escapeHTML(text){
-    const div=document.createElement("div");
-    div.textContent=text??"";
-    return div.innerHTML;
-}
-
-/* PRIVATE RENTER REVIEW FORM */
-function openReviewForm(){
-    const formWrap=document.getElementById("reviewFormWrap");
-    if(!formWrap)return;
-    formWrap.style.display="flex";
-    formWrap.setAttribute("aria-hidden","false");
-}
-function closeReviewForm(){
-    const formWrap=document.getElementById("reviewFormWrap");
-    if(!formWrap)return;
-    formWrap.style.display="none";
-    formWrap.setAttribute("aria-hidden","true");
-}
-
-function checkReviewLink(){
-    const match=window.location.hash.match(/^#review=([a-f0-9]{64})$/i);
-    const formWrap=document.getElementById("reviewFormWrap");
-    if(!match){
-        if(formWrap){formWrap.style.display="none";formWrap.setAttribute("aria-hidden","true");}
-        return;
-    }
-    activeReviewToken=match[1].toLowerCase();
-    const nameInput=document.getElementById("reviewName");
-    if(nameInput){
-        nameInput.required=false;
-        nameInput.value="";
-        const label=document.querySelector('label[for="reviewName"]');
-        if(label)label.style.display="none";
-        nameInput.style.display="none";
-    }
-    const message=document.getElementById("reviewFormMessage");
-    if(message){
-        message.textContent="Private renter invitation detected. Your booking name will be verified automatically.";
-        message.style.display="block";
-    }
-    openReviewForm();
-}
-
-const reviewForm=document.getElementById("reviewForm");
-const reviewFormMessage=document.getElementById("reviewFormMessage");
-if(reviewForm){
-    reviewForm.addEventListener("submit",async function(event){
-        event.preventDefault();
-        const rating=Number(document.getElementById("reviewRating")?.value);
-        const review=document.getElementById("reviewText")?.value.trim()||"";
-        const publishConsent=!!document.getElementById("reviewPublishConsent")?.checked;
-        const submitButton=reviewForm.querySelector(".submit-review-btn");
-        if(!activeReviewToken){
-            if(reviewFormMessage){reviewFormMessage.textContent="A valid private renter invitation is required.";reviewFormMessage.style.display="block";}
-            return;
-        }
-        if(rating<1||rating>5||review.length<3||review.length>1000){
-            if(reviewFormMessage){reviewFormMessage.textContent="Please select a rating and enter a review between 3 and 1,000 characters.";reviewFormMessage.style.display="block";}
-            return;
-        }
-        if(submitButton){submitButton.disabled=true;submitButton.textContent="Submitting...";}
-        if(reviewFormMessage){reviewFormMessage.textContent="Submitting your review...";reviewFormMessage.style.display="block";}
-        try{
-            const {error}=await reviewDb.rpc("submit_customer_review",{
-                p_token:activeReviewToken,
-                p_rating:rating,
-                p_review_text:review,
-                p_consent_to_publish:publishConsent
-            });
-            if(error)throw error;
-            if(reviewFormMessage)reviewFormMessage.textContent="Thank you! Your verified review has been submitted for approval.";
-            reviewForm.reset();
-            const ratingInput=document.getElementById("reviewRating");
-            if(ratingInput)ratingInput.value="5";
-            document.querySelectorAll(".rating-picker button").forEach(button=>button.classList.remove("selected"));
-            activeReviewToken=null;
-            history.replaceState(null,"",window.location.pathname+window.location.search+"#reviews");
-            setTimeout(closeReviewForm,3000);
-        }catch(error){
-            console.error("Review submission failed:",error);
-            if(reviewFormMessage)reviewFormMessage.textContent=error.message||"Could not submit your review. Please check your invitation link.";
-        }finally{
-            if(submitButton){submitButton.disabled=false;submitButton.textContent="Submit Review";}
-        }
-    });
-}
-
-/* STAR RATING */
-document.querySelectorAll(".rating-picker button").forEach(button=>{
-    button.addEventListener("click",function(){
-        const rating=Number(this.dataset.rating);
-        const ratingInput=document.getElementById("reviewRating");
-        if(ratingInput)ratingInput.value=String(rating);
-        document.querySelectorAll(".rating-picker button").forEach(star=>{
-            star.classList.toggle("selected",Number(star.dataset.rating)<=rating);
-        });
-    });
-});
-
-/* CLOSE FORM WHEN CLICKING OUTSIDE */
-const reviewFormWrap=document.getElementById("reviewFormWrap");
-if(reviewFormWrap){
-    reviewFormWrap.addEventListener("click",event=>{
-        if(event.target===reviewFormWrap)closeReviewForm();
-    });
-}
-
-/* Initialize after page markup is available */
-document.addEventListener("DOMContentLoaded",()=>{
-    loadReviews();
-    checkReviewLink();
-});
-
-/* ================================
-   ALL REVIEWS MODAL
-================================ */
-
-const viewAllReviewsBtn =
-    document.getElementById(
-        "viewAllReviewsBtn"
-    );
-
-const allReviewsModal =
-    document.getElementById(
-        "allReviewsModal"
-    );
-
-const allReviewsClose =
-    document.querySelector(
-        ".all-reviews-close"
-    );
-
-
-if(viewAllReviewsBtn && allReviewsModal){
-
-    viewAllReviewsBtn.addEventListener(
-        "click",
-        function(){
-
-            allReviewsModal.style.display =
-                "flex";
-
-            allReviewsModal.setAttribute(
-                "aria-hidden",
-                "false"
-            );
-
-        }
-    );
-
-}
-
-
-function closeAllReviews(){
-
-    if(!allReviewsModal) return;
-
-    allReviewsModal.style.display =
-        "none";
-
-    allReviewsModal.setAttribute(
-        "aria-hidden",
-        "true"
-    );
-
-}
-
-
-if(allReviewsClose){
-
-    allReviewsClose.addEventListener(
-        "click",
-        closeAllReviews
-    );
-
-}
-
-
-if(allReviewsModal){
-
-    allReviewsModal.addEventListener(
-        "click",
-        function(event){
-
-            if(
-                event.target ===
-                allReviewsModal
-            ){
-
-                closeAllReviews();
-
-            }
-
-        }
-    );
-
-}
-
-/* =================================
-   MOBILE REVIEW SEE MORE / SEE LESS
-================================= */
-
-document.addEventListener(
-    "click",
-    function(event){
-
-        const button =
-            event.target.closest(
-                ".see-more-review"
-            );
-
-        if(!button) return;
-
-
-        const reviewCard =
-            button.closest(
-                ".review-card"
-            );
-
-        if(!reviewCard) return;
-
-
-        const reviewText =
-            reviewCard.querySelector(
-                ".review-text"
-            );
-
-        if(!reviewText) return;
-
-
-        reviewText.classList.toggle(
-            "expanded"
-        );
-
-
-        button.textContent =
-            reviewText.classList.contains(
-                "expanded"
-            )
-                ? "See less"
-                : "See more";
-
-    }
-);
-let gallery = [];
-let currentImage = 0;
-
-function openPopup(car){
-
-    if(car=="vios"){
-
-        gallery=[
-            "Images/vios1.jpg",
-            "Images/vios2.jpg",
-            "Images/vios3.jpg",
-            "Images/vios4.jpg",
-            "Images/vios5.jpg",
-            "Images/vios6.jpg",
-            "Images/vios7.jpg"
-        ];
-
-    }
-
-    if(car=="xpander"){
-
-        gallery=[
-            "Images/xpander-actual-1.jpg",
-            "Images/xpander-actual-2.jpg",
-            "Images/xpander-actual-3.jpg",
-            "Images/xpander-actual-4.jpg",
-            "Images/xpander-actual-5.jpg",
-            "Images/xpander-actual-6.jpg"
-        ];
-
-    }
-
-    currentImage=0;
-
-    document.getElementById("popupImage").src=gallery[currentImage];
-
-    createThumbnails();
-
-    document.getElementById("carPopup").style.display="flex";
-
-}
-
-
-function createThumbnails(){
-
-    let container=document.getElementById("galleryThumbnails");
-
-    if(!container){
-
-        container=document.createElement("div");
-
-        container.id="galleryThumbnails";
-
-        container.style.display="flex";
-        container.style.justifyContent="center";
-        container.style.alignItems="center";
-        container.style.gap="8px";
-        container.style.marginTop="15px";
-        container.style.flexWrap="wrap";
-        container.style.maxWidth="900px";
-        container.style.marginLeft="auto";
-        container.style.marginRight="auto";
-
-        document.getElementById("popupImage").parentElement.appendChild(container);
-
-    }
-
-    container.innerHTML="";
-
-    gallery.forEach((image,index)=>{
-
-        let thumbnail=document.createElement("img");
-
-        thumbnail.src=image;
-
-        thumbnail.style.width="75px";
-        thumbnail.style.height="55px";
-        thumbnail.style.objectFit="cover";
-        thumbnail.style.borderRadius="6px";
-        thumbnail.style.cursor="pointer";
-        thumbnail.style.border="2px solid transparent";
-        thumbnail.style.transition="0.2s";
-
-        if(index===currentImage){
-
-            thumbnail.style.border="2px solid #ffffff";
-            thumbnail.style.opacity="1";
-
-        }else{
-
-            thumbnail.style.opacity="0.6";
-
-        }
-
-        thumbnail.onclick=function(){
-
-            currentImage=index;
-
-            document.getElementById("popupImage").src=gallery[currentImage];
-
-            createThumbnails();
-
-        };
-
-        thumbnail.onmouseover=function(){
-
-            thumbnail.style.opacity="1";
-
-        };
-
-        thumbnail.onmouseout=function(){
-
-            if(index!==currentImage){
-
-                thumbnail.style.opacity="0.6";
-
-            }
-
-        };
-
-        container.appendChild(thumbnail);
-
-    });
-
-}
-
-
-function changeImage(direction){
-
-    currentImage+=direction;
-
-    if(currentImage<0){
-
-        currentImage=gallery.length-1;
-
-    }
-
-    if(currentImage>=gallery.length){
-
-        currentImage=0;
-
-    }
-
-    document.getElementById("popupImage").src=gallery[currentImage];
-
-    createThumbnails();
-
-}
-
-
-document.querySelector(".close").onclick=function(){
-
-    document.getElementById("carPopup").style.display="none";
-
-};
-
-
-window.onclick=function(event){
-
-    if(event.target==document.getElementById("carPopup")){
-
-        document.getElementById("carPopup").style.display="none";
-
-    }
-
-};
-
-
-const menuToggle =
-    document.querySelector(".menu-toggle");
-
-const nav =
-    document.querySelector("nav");
-
-
-if(menuToggle && nav){
-
-    menuToggle.addEventListener("click", function(){
-
-        nav.classList.toggle("active");
-
-    });
-
-
-    nav.querySelectorAll("a").forEach(link => {
-
-        link.addEventListener("click", function(){
-
-            nav.classList.remove("active");
-
-        });
-
-    });
-
-}
-
-const faqs=document.querySelectorAll(".faq-question");
-
-
-faqs.forEach(question=>{
-
-    question.addEventListener("click",()=>{
-
-        const item=question.parentElement;
-
-        item.classList.toggle("active");
-
-    });
-
-});
-
-/* ================================
-   CUSTOMER REVIEWS
-================================ */
-
-const REVIEW_SUPABASE_URL = "https://ihfqzaavryfpckurahrf.supabase.co";
-const REVIEW_SUPABASE_KEY = "sb_publishable_w2ifTQcvTlUrCUfCB2lALg_s1asxDsI";
-const reviewDb = window.supabase.createClient(REVIEW_SUPABASE_URL, REVIEW_SUPABASE_KEY);
-let activeReviewToken = null;
-
-/* LOAD ONLY APPROVED REVIEWS */
-async function loadReviews(){
-    try{
-        const {data,error}=await reviewDb
-            .from("customer_reviews")
-            .select("customer_name,rating,review_text,created_at")
-            .eq("status","approved")
-            .order("created_at",{ascending:false});
-        if(error) throw error;
-        displayReviews((data||[]).map(r=>({
-            name:r.customer_name,
-            rating:r.rating,
-            review:r.review_text,
-            date:r.created_at
-        })));
-    }catch(error){
-        console.error("Error loading approved reviews:",error);
-    }
-}
-
-/* DISPLAY REVIEWS — preserves the existing cards, see-more and all-reviews modal */
-function displayReviews(reviews){
-    const container=document.getElementById("reviewList");
-    const allReviewsContainer=document.getElementById("allReviewList");
-    const viewAllButton=document.getElementById("viewAllReviewsBtn");
-    if(!container)return;
-    container.innerHTML="";
-    if(allReviewsContainer)allReviewsContainer.innerHTML="";
-    if(!reviews.length){
-        updateReviewSummary([]);
-        if(viewAllButton)viewAllButton.style.display="none";
-        return;
-    }
-    reviews.forEach(review=>{
-        const rating=Math.min(5,Math.max(1,Number(review.rating)));
-        const stars="★".repeat(rating)+"☆".repeat(5-rating);
-        const date=review.date?new Date(review.date).toLocaleDateString("en-PH",{year:"numeric",month:"short",day:"numeric"}):"";
-        const reviewHTML=`
-            <div class="review-stars">${stars}</div>
-            <h4>${escapeHTML(review.name)}</h4>
-            <div class="verified-rental">✓ Verified Rental</div>
-            <p class="review-text review-text-collapsed">${escapeHTML(review.review)}</p>
-            <button type="button" class="see-more-review">See more</button>
-            <small>${date}</small>`;
-        const card=document.createElement("div");
-        card.className="review-card";
-        card.innerHTML=reviewHTML;
-        container.appendChild(card);
-        if(allReviewsContainer){
-            const allCard=document.createElement("div");
-            allCard.className="review-card";
-            allCard.innerHTML=reviewHTML;
-            allReviewsContainer.appendChild(allCard);
-        }
-    });
-    if(viewAllButton)viewAllButton.style.display=reviews.length>6?"block":"none";
-    updateReviewSummary(reviews);
-    requestAnimationFrame(()=>{
-        document.querySelectorAll("#reviewList .review-card").forEach(card=>{
-            const reviewText=card.querySelector(".review-text");
-            const seeMoreButton=card.querySelector(".see-more-review");
-            if(!reviewText||!seeMoreButton)return;
-            card.classList.toggle("has-long-review",reviewText.scrollHeight>reviewText.clientHeight+2);
-        });
-    });
-}
-
-function updateReviewSummary(reviews){
-    const ratingElement=document.getElementById("averageRating");
-    const starsElement=document.getElementById("averageStars");
-    const countElement=document.getElementById("reviewCount");
-    if(!ratingElement||!starsElement||!countElement)return;
-    if(!reviews.length){
-        ratingElement.textContent="0.0";
-        starsElement.textContent="☆☆☆☆☆";
-        starsElement.setAttribute("aria-label","No reviews yet");
-        countElement.textContent="0";
-        return;
-    }
-    const average=reviews.reduce((sum,r)=>sum+Number(r.rating),0)/reviews.length;
-    ratingElement.textContent=average.toFixed(1);
-    const rounded=Math.round(average);
-    starsElement.textContent="★".repeat(rounded)+"☆".repeat(5-rounded);
-    starsElement.setAttribute("aria-label",average.toFixed(1)+" out of 5 stars");
-    countElement.textContent=String(reviews.length);
-}
-
-function escapeHTML(text){
-    const div=document.createElement("div");
-    div.textContent=text??"";
-    return div.innerHTML;
-}
-
-/* PRIVATE RENTER REVIEW FORM */
-function openReviewForm(){
-    const formWrap=document.getElementById("reviewFormWrap");
-    if(!formWrap)return;
-    formWrap.style.display="flex";
-    formWrap.setAttribute("aria-hidden","false");
-}
-function closeReviewForm(){
-    const formWrap=document.getElementById("reviewFormWrap");
-    if(!formWrap)return;
-    formWrap.style.display="none";
-    formWrap.setAttribute("aria-hidden","true");
-}
-
-function checkReviewLink(){
-    const match=window.location.hash.match(/^#review=([a-f0-9]{64})$/i);
-    const formWrap=document.getElementById("reviewFormWrap");
-    if(!match){
-        if(formWrap){formWrap.style.display="none";formWrap.setAttribute("aria-hidden","true");}
-        return;
-    }
-    activeReviewToken=match[1].toLowerCase();
-    const nameInput=document.getElementById("reviewName");
-    if(nameInput){
-        nameInput.required=false;
-        nameInput.value="";
-        const label=document.querySelector('label[for="reviewName"]');
-        if(label)label.style.display="none";
-        nameInput.style.display="none";
-    }
-    const message=document.getElementById("reviewFormMessage");
-    if(message){
-        message.textContent="Private renter invitation detected. Your booking name will be verified automatically.";
-        message.style.display="block";
-    }
-    openReviewForm();
-}
-
-const reviewForm=document.getElementById("reviewForm");
-const reviewFormMessage=document.getElementById("reviewFormMessage");
-if(reviewForm){
-    reviewForm.addEventListener("submit",async function(event){
-        event.preventDefault();
-        const rating=Number(document.getElementById("reviewRating")?.value);
-        const review=document.getElementById("reviewText")?.value.trim()||"";
-        const publishConsent=!!document.getElementById("reviewPublishConsent")?.checked;
-        const submitButton=reviewForm.querySelector(".submit-review-btn");
-        if(!activeReviewToken){
-            if(reviewFormMessage){reviewFormMessage.textContent="A valid private renter invitation is required.";reviewFormMessage.style.display="block";}
-            return;
-        }
-        if(rating<1||rating>5||review.length<3||review.length>1000){
-            if(reviewFormMessage){reviewFormMessage.textContent="Please select a rating and enter a review between 3 and 1,000 characters.";reviewFormMessage.style.display="block";}
-            return;
-        }
-        if(submitButton){submitButton.disabled=true;submitButton.textContent="Submitting...";}
-        if(reviewFormMessage){reviewFormMessage.textContent="Submitting your review...";reviewFormMessage.style.display="block";}
-        try{
-            const {error}=await reviewDb.rpc("submit_customer_review",{
-                p_token:activeReviewToken,
-                p_rating:rating,
-                p_review_text:review,
-                p_consent_to_publish:publishConsent
-            });
-            if(error)throw error;
-            if(reviewFormMessage)reviewFormMessage.textContent="Thank you! Your verified review has been submitted for approval.";
-            reviewForm.reset();
-            const ratingInput=document.getElementById("reviewRating");
-            if(ratingInput)ratingInput.value="5";
-            document.querySelectorAll(".rating-picker button").forEach(button=>button.classList.remove("selected"));
-            activeReviewToken=null;
-            history.replaceState(null,"",window.location.pathname+window.location.search+"#reviews");
-            setTimeout(closeReviewForm,3000);
-        }catch(error){
-            console.error("Review submission failed:",error);
-            if(reviewFormMessage)reviewFormMessage.textContent=error.message||"Could not submit your review. Please check your invitation link.";
-        }finally{
-            if(submitButton){submitButton.disabled=false;submitButton.textContent="Submit Review";}
-        }
-    });
-}
-
-/* STAR RATING */
-document.querySelectorAll(".rating-picker button").forEach(button=>{
-    button.addEventListener("click",function(){
-        const rating=Number(this.dataset.rating);
-        const ratingInput=document.getElementById("reviewRating");
-        if(ratingInput)ratingInput.value=String(rating);
-        document.querySelectorAll(".rating-picker button").forEach(star=>{
-            star.classList.toggle("selected",Number(star.dataset.rating)<=rating);
-        });
-    });
-});
-
-/* CLOSE FORM WHEN CLICKING OUTSIDE */
-const reviewFormWrap=document.getElementById("reviewFormWrap");
-if(reviewFormWrap){
-    reviewFormWrap.addEventListener("click",event=>{
-        if(event.target===reviewFormWrap)closeReviewForm();
-    });
-}
-
-/* Initialize after page markup is available */
-document.addEventListener("DOMContentLoaded",()=>{
-    loadReviews();
-    checkReviewLink();
-});
-
-/* ================================
-   ALL REVIEWS MODAL
-================================ */
-
-const viewAllReviewsBtn =
-    document.getElementById(
-        "viewAllReviewsBtn"
-    );
-
-const allReviewsModal =
-    document.getElementById(
-        "allReviewsModal"
-    );
-
-const allReviewsClose =
-    document.querySelector(
-        ".all-reviews-close"
-    );
-
-
-if(viewAllReviewsBtn && allReviewsModal){
-
-    viewAllReviewsBtn.addEventListener(
-        "click",
-        function(){
-
-            allReviewsModal.style.display =
-                "flex";
-
-            allReviewsModal.setAttribute(
-                "aria-hidden",
-                "false"
-            );
-
-        }
-    );
-
-}
-
-
-function closeAllReviews(){
-
-    if(!allReviewsModal) return;
-
-    allReviewsModal.style.display =
-        "none";
-
-    allReviewsModal.setAttribute(
-        "aria-hidden",
-        "true"
-    );
-
-}
-
-
-if(allReviewsClose){
-
-    allReviewsClose.addEventListener(
-        "click",
-        closeAllReviews
-    );
-
-}
-
-
-if(allReviewsModal){
-
-    allReviewsModal.addEventListener(
-        "click",
-        function(event){
-
-            if(
-                event.target ===
-                allReviewsModal
-            ){
-
-                closeAllReviews();
-
-            }
-
-        }
-    );
-
-}
-
-/* =================================
-   MOBILE REVIEW SEE MORE / SEE LESS
-================================= */
-
-document.addEventListener(
-    "click",
-    function(event){
-
-        const button =
-            event.target.closest(
-                ".see-more-review"
-            );
-
-        if(!button) return;
-
-
-        const reviewCard =
-            button.closest(
-                ".review-card"
-            );
-
-        if(!reviewCard) return;
-
-
-        const reviewText =
-            reviewCard.querySelector(
-                ".review-text"
-            );
-
-        if(!reviewText) return;
-
-
-        reviewText.classList.toggle(
-            "expanded"
-        );
-
-
-        button.textContent =
-            reviewText.classList.contains(
-                "expanded"
-            )
-                ? "See less"
-                : "See more";
-
-    }
-);
-let gallery = [];
-let currentImage = 0;
-
-function openPopup(car){
-
-    if(car=="vios"){
-
-        gallery=[
-            "Images/vios1.jpg",
-            "Images/vios2.jpg",
-            "Images/vios3.jpg",
-            "Images/vios4.jpg",
-            "Images/vios5.jpg",
-            "Images/vios6.jpg",
-            "Images/vios7.jpg"
-        ];
-
-    }
-
-    if(car=="xpander"){
-
-        gallery=[
-            "Images/xpander-actual-1.jpg",
-            "Images/xpander-actual-2.jpg",
-            "Images/xpander-actual-3.jpg",
-            "Images/xpander-actual-4.jpg",
-            "Images/xpander-actual-5.jpg",
-            "Images/xpander-actual-6.jpg"
-        ];
-
-    }
-
-    currentImage=0;
-
-    document.getElementById("popupImage").src=gallery[currentImage];
-
-    createThumbnails();
-
-    document.getElementById("carPopup").style.display="flex";
-
-}
-
-
-function createThumbnails(){
-
-    let container=document.getElementById("galleryThumbnails");
-
-    if(!container){
-
-        container=document.createElement("div");
-
-        container.id="galleryThumbnails";
-
-        container.style.display="flex";
-        container.style.justifyContent="center";
-        container.style.alignItems="center";
-        container.style.gap="8px";
-        container.style.marginTop="15px";
-        container.style.flexWrap="wrap";
-        container.style.maxWidth="900px";
-        container.style.marginLeft="auto";
-        container.style.marginRight="auto";
-
-        document.getElementById("popupImage").parentElement.appendChild(container);
-
-    }
-
-    container.innerHTML="";
-
-    gallery.forEach((image,index)=>{
-
-        let thumbnail=document.createElement("img");
-
-        thumbnail.src=image;
-
-        thumbnail.style.width="75px";
-        thumbnail.style.height="55px";
-        thumbnail.style.objectFit="cover";
-        thumbnail.style.borderRadius="6px";
-        thumbnail.style.cursor="pointer";
-        thumbnail.style.border="2px solid transparent";
-        thumbnail.style.transition="0.2s";
-
-        if(index===currentImage){
-
-            thumbnail.style.border="2px solid #ffffff";
-            thumbnail.style.opacity="1";
-
-        }else{
-
-            thumbnail.style.opacity="0.6";
-
-        }
-
-        thumbnail.onclick=function(){
-
-            currentImage=index;
-
-            document.getElementById("popupImage").src=gallery[currentImage];
-
-            createThumbnails();
-
-        };
-
-        thumbnail.onmouseover=function(){
-
-            thumbnail.style.opacity="1";
-
-        };
-
-        thumbnail.onmouseout=function(){
-
-            if(index!==currentImage){
-
-                thumbnail.style.opacity="0.6";
-
-            }
-
-        };
-
-        container.appendChild(thumbnail);
-
-    });
-
-}
-
-
-function changeImage(direction){
-
-    currentImage+=direction;
-
-    if(currentImage<0){
-
-        currentImage=gallery.length-1;
-
-    }
-
-    if(currentImage>=gallery.length){
-
-        currentImage=0;
-
-    }
-
-    document.getElementById("popupImage").src=gallery[currentImage];
-
-    createThumbnails();
-
-}
-
-
-document.querySelector(".close").onclick=function(){
-
-    document.getElementById("carPopup").style.display="none";
-
-};
-
-
-window.onclick=function(event){
-
-    if(event.target==document.getElementById("carPopup")){
-
-        document.getElementById("carPopup").style.display="none";
-
-    }
-
-};
-
-
-const menuToggle =
-    document.querySelector(".menu-toggle");
-
-const nav =
-    document.querySelector("nav");
-
-
-if(menuToggle && nav){
-
-    menuToggle.addEventListener("click", function(){
-
-        nav.classList.toggle("active");
-
-    });
-
-
-    nav.querySelectorAll("a").forEach(link => {
-
-        link.addEventListener("click", function(){
-
-            nav.classList.remove("active");
-
-        });
-
-    });
-
-}
-
-const faqs=document.querySelectorAll(".faq-question");
-
-
-faqs.forEach(question=>{
-
-    question.addEventListener("click",()=>{
-
-        const item=question.parentElement;
-
-        item.classList.toggle("active");
-
-    });
-
-});
-
-/* ================================
-   CUSTOMER REVIEWS
-================================ */
-
-const REVIEW_SUPABASE_URL = "https://ihfqzaavryfpckurahrf.supabase.co";
-const REVIEW_SUPABASE_KEY = "sb_publishable_w2ifTQcvTlUrCUfCB2lALg_s1asxDsI";
-const reviewDb = window.supabase.createClient(REVIEW_SUPABASE_URL, REVIEW_SUPABASE_KEY);
-let activeReviewToken = null;
-
-/* LOAD ONLY APPROVED REVIEWS */
-async function loadReviews(){
-    try{
-        const {data,error}=await reviewDb
-            .from("customer_reviews")
-            .select("customer_name,rating,review_text,created_at")
-            .eq("status","approved")
-            .order("created_at",{ascending:false});
-        if(error) throw error;
-        displayReviews((data||[]).map(r=>({
-            name:r.customer_name,
-            rating:r.rating,
-            review:r.review_text,
-            date:r.created_at
-        })));
-    }catch(error){
-        console.error("Error loading approved reviews:",error);
-    }
-}
-
-/* DISPLAY REVIEWS — preserves the existing cards, see-more and all-reviews modal */
-function displayReviews(reviews){
-    const container=document.getElementById("reviewList");
-    const allReviewsContainer=document.getElementById("allReviewList");
-    const viewAllButton=document.getElementById("viewAllReviewsBtn");
-    if(!container)return;
-    container.innerHTML="";
-    if(allReviewsContainer)allReviewsContainer.innerHTML="";
-    if(!reviews.length){
-        updateReviewSummary([]);
-        if(viewAllButton)viewAllButton.style.display="none";
-        return;
-    }
-    reviews.forEach(review=>{
-        const rating=Math.min(5,Math.max(1,Number(review.rating)));
-        const stars="★".repeat(rating)+"☆".repeat(5-rating);
-        const date=review.date?new Date(review.date).toLocaleDateString("en-PH",{year:"numeric",month:"short",day:"numeric"}):"";
-        const reviewHTML=`
-            <div class="review-stars">${stars}</div>
-            <h4>${escapeHTML(review.name)}</h4>
-            <div class="verified-rental">✓ Verified Rental</div>
-            <p class="review-text review-text-collapsed">${escapeHTML(review.review)}</p>
-            <button type="button" class="see-more-review">See more</button>
-            <small>${date}</small>`;
-        const card=document.createElement("div");
-        card.className="review-card";
-        card.innerHTML=reviewHTML;
-        container.appendChild(card);
-        if(allReviewsContainer){
-            const allCard=document.createElement("div");
-            allCard.className="review-card";
-            allCard.innerHTML=reviewHTML;
-            allReviewsContainer.appendChild(allCard);
-        }
-    });
-    if(viewAllButton)viewAllButton.style.display=reviews.length>6?"block":"none";
-    updateReviewSummary(reviews);
-    requestAnimationFrame(()=>{
-        document.querySelectorAll("#reviewList .review-card").forEach(card=>{
-            const reviewText=card.querySelector(".review-text");
-            const seeMoreButton=card.querySelector(".see-more-review");
-            if(!reviewText||!seeMoreButton)return;
-            card.classList.toggle("has-long-review",reviewText.scrollHeight>reviewText.clientHeight+2);
-        });
-    });
-}
-
-function updateReviewSummary(reviews){
-    const ratingElement=document.getElementById("averageRating");
-    const starsElement=document.getElementById("averageStars");
-    const countElement=document.getElementById("reviewCount");
-    if(!ratingElement||!starsElement||!countElement)return;
-    if(!reviews.length){
-        ratingElement.textContent="0.0";
-        starsElement.textContent="☆☆☆☆☆";
-        starsElement.setAttribute("aria-label","No reviews yet");
-        countElement.textContent="0";
-        return;
-    }
-    const average=reviews.reduce((sum,r)=>sum+Number(r.rating),0)/reviews.length;
-    ratingElement.textContent=average.toFixed(1);
-    const rounded=Math.round(average);
-    starsElement.textContent="★".repeat(rounded)+"☆".repeat(5-rounded);
-    starsElement.setAttribute("aria-label",average.toFixed(1)+" out of 5 stars");
-    countElement.textContent=String(reviews.length);
-}
-
-function escapeHTML(text){
-    const div=document.createElement("div");
-    div.textContent=text??"";
-    return div.innerHTML;
-}
-
-/* PRIVATE RENTER REVIEW FORM */
-function openReviewForm(){
-    const formWrap=document.getElementById("reviewFormWrap");
-    if(!formWrap)return;
-    formWrap.style.display="flex";
-    formWrap.setAttribute("aria-hidden","false");
-}
-function closeReviewForm(){
-    const formWrap=document.getElementById("reviewFormWrap");
-    if(!formWrap)return;
-    formWrap.style.display="none";
-    formWrap.setAttribute("aria-hidden","true");
-}
-
-function checkReviewLink(){
-    const match=window.location.hash.match(/^#review=([a-f0-9]{64})$/i);
-    const formWrap=document.getElementById("reviewFormWrap");
-    if(!match){
-        if(formWrap){formWrap.style.display="none";formWrap.setAttribute("aria-hidden","true");}
-        return;
-    }
-    activeReviewToken=match[1].toLowerCase();
-    const nameInput=document.getElementById("reviewName");
-    if(nameInput){
-        nameInput.required=false;
-        nameInput.value="";
-        const label=document.querySelector('label[for="reviewName"]');
-        if(label)label.style.display="none";
-        nameInput.style.display="none";
-    }
-    const message=document.getElementById("reviewFormMessage");
-    if(message){
-        message.textContent="Private renter invitation detected. Your booking name will be verified automatically.";
-        message.style.display="block";
-    }
-    openReviewForm();
-}
-
-const reviewForm=document.getElementById("reviewForm");
-const reviewFormMessage=document.getElementById("reviewFormMessage");
-if(reviewForm){
-    reviewForm.addEventListener("submit",async function(event){
-        event.preventDefault();
-        const rating=Number(document.getElementById("reviewRating")?.value);
-        const review=document.getElementById("reviewText")?.value.trim()||"";
-        const publishConsent=!!document.getElementById("reviewPublishConsent")?.checked;
-        const submitButton=reviewForm.querySelector(".submit-review-btn");
-        if(!activeReviewToken){
-            if(reviewFormMessage){reviewFormMessage.textContent="A valid private renter invitation is required.";reviewFormMessage.style.display="block";}
-            return;
-        }
-        if(rating<1||rating>5||review.length<3||review.length>1000){
-            if(reviewFormMessage){reviewFormMessage.textContent="Please select a rating and enter a review between 3 and 1,000 characters.";reviewFormMessage.style.display="block";}
-            return;
-        }
-        if(submitButton){submitButton.disabled=true;submitButton.textContent="Submitting...";}
-        if(reviewFormMessage){reviewFormMessage.textContent="Submitting your review...";reviewFormMessage.style.display="block";}
-        try{
-            const {error}=await reviewDb.rpc("submit_customer_review",{
-                p_token:activeReviewToken,
-                p_rating:rating,
-                p_review_text:review,
-                p_consent_to_publish:publishConsent
-            });
-            if(error)throw error;
-            if(reviewFormMessage)reviewFormMessage.textContent="Thank you! Your verified review has been submitted for approval.";
-            reviewForm.reset();
-            const ratingInput=document.getElementById("reviewRating");
-            if(ratingInput)ratingInput.value="5";
-            document.querySelectorAll(".rating-picker button").forEach(button=>button.classList.remove("selected"));
-            activeReviewToken=null;
-            history.replaceState(null,"",window.location.pathname+window.location.search+"#reviews");
-            setTimeout(closeReviewForm,3000);
-        }catch(error){
-            console.error("Review submission failed:",error);
-            if(reviewFormMessage)reviewFormMessage.textContent=error.message||"Could not submit your review. Please check your invitation link.";
-        }finally{
-            if(submitButton){submitButton.disabled=false;submitButton.textContent="Submit Review";}
-        }
-    });
-}
-
-/* STAR RATING */
-document.querySelectorAll(".rating-picker button").forEach(button=>{
-    button.addEventListener("click",function(){
-        const rating=Number(this.dataset.rating);
-        const ratingInput=document.getElementById("reviewRating");
-        if(ratingInput)ratingInput.value=String(rating);
-        document.querySelectorAll(".rating-picker button").forEach(star=>{
-            star.classList.toggle("selected",Number(star.dataset.rating)<=rating);
-        });
-    });
-});
-
-/* CLOSE FORM WHEN CLICKING OUTSIDE */
-const reviewFormWrap=document.getElementById("reviewFormWrap");
-if(reviewFormWrap){
-    reviewFormWrap.addEventListener("click",event=>{
-        if(event.target===reviewFormWrap)closeReviewForm();
-    });
-}
-
-/* Initialize after page markup is available */
-document.addEventListener("DOMContentLoaded",()=>{
-    loadReviews();
-    checkReviewLink();
-});
-
-/* ================================
-   ALL REVIEWS MODAL
-================================ */
-
-const viewAllReviewsBtn =
-    document.getElementById(
-        "viewAllReviewsBtn"
-    );
-
-const allReviewsModal =
-    document.getElementById(
-        "allReviewsModal"
-    );
-
-const allReviewsClose =
-    document.querySelector(
-        ".all-reviews-close"
-    );
-
-
-if(viewAllReviewsBtn && allReviewsModal){
-
-    viewAllReviewsBtn.addEventListener(
-        "click",
-        function(){
-
-            allReviewsModal.style.display =
-                "flex";
-
-            allReviewsModal.setAttribute(
-                "aria-hidden",
-                "false"
-            );
-
-        }
-    );
-
-}
-
-
-function closeAllReviews(){
-
-    if(!allReviewsModal) return;
-
-    allReviewsModal.style.display =
-        "none";
-
-    allReviewsModal.setAttribute(
-        "aria-hidden",
-        "true"
-    );
-
-}
-
-
-if(allReviewsClose){
-
-    allReviewsClose.addEventListener(
-        "click",
-        closeAllReviews
-    );
-
-}
-
-
-if(allReviewsModal){
-
-    allReviewsModal.addEventListener(
-        "click",
-        function(event){
-
-            if(
-                event.target ===
-                allReviewsModal
-            ){
-
-                closeAllReviews();
-
-            }
-
-        }
-    );
-
-}
-
-/* =================================
-   MOBILE REVIEW SEE MORE / SEE LESS
-================================= */
-
-document.addEventListener(
-    "click",
-    function(event){
-
-        const button =
-            event.target.closest(
-                ".see-more-review"
-            );
-
-        if(!button) return;
-
-
-        const reviewCard =
-            button.closest(
-                ".review-card"
-            );
-
-        if(!reviewCard) return;
-
-
-        const reviewText =
-            reviewCard.querySelector(
-                ".review-text"
-            );
-
-        if(!reviewText) return;
-
-
-        reviewText.classList.toggle(
-            "expanded"
-        );
-
-
-        button.textContent =
-            reviewText.classList.contains(
-                "expanded"
-            )
-                ? "See less"
-                : "See more";
-
-    }
-);
+</script>
+<!-- End Meta Pixel Event Tracking -->
+
+</body>
+</html>
