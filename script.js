@@ -1,35 +1,13 @@
+const JBX_SUPABASE_URL = "https://ihfqzaavryfpckurahrf.supabase.co";
+const JBX_SUPABASE_KEY = "sb_publishable_w2ifTQcvTlUrCUfCB2lALg_s1asxDsI";
+const jbxPublicDb = window.supabase.createClient(JBX_SUPABASE_URL, JBX_SUPABASE_KEY);
 let gallery = [];
 let currentImage = 0;
+let publicVehicleGalleries = {};
 
 function openPopup(car){
-
-    if(car=="vios"){
-
-        gallery=[
-            "Images/vios1.jpg",
-            "Images/vios2.jpg",
-            "Images/vios3.jpg",
-            "Images/vios4.jpg",
-            "Images/vios5.jpg",
-            "Images/vios6.jpg",
-            "Images/vios7.jpg"
-        ];
-
-    }
-
-    if(car=="xpander"){
-
-        gallery=[
-            "Images/xpander-actual-1.jpg",
-            "Images/xpander-actual-2.jpg",
-            "Images/xpander-actual-3.jpg",
-            "Images/xpander-actual-4.jpg",
-            "Images/xpander-actual-5.jpg",
-            "Images/xpander-actual-6.jpg"
-        ];
-
-    }
-
+    gallery = publicVehicleGalleries[car] || [];
+    if(!gallery.length)return;
     currentImage=0;
 
     document.getElementById("popupImage").src=gallery[currentImage];
@@ -40,6 +18,58 @@ function openPopup(car){
 
 }
 
+
+
+function escapeVehicleText(value){
+    return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+}
+function vehiclePhotoList(vehicle){
+    const photos=Array.isArray(vehicle.image_urls)?vehicle.image_urls.filter(Boolean):[];
+    if(!photos.length&&vehicle.image_url)photos.push(vehicle.image_url);
+    // Preserve the existing Vios and Xpander website galleries until photos are
+    // uploaded through the management app for those records.
+    if(!photos.length){
+        const identity=`${vehicle.name||""} ${vehicle.make||""} ${vehicle.model||""}`.toLowerCase();
+        if(identity.includes("vios"))return ["Images/vios1.jpg","Images/vios2.jpg","Images/vios3.jpg","Images/vios4.jpg","Images/vios5.jpg","Images/vios6.jpg","Images/vios7.jpg"];
+        if(identity.includes("xpander"))return ["Images/xpander-actual-1.jpg","Images/xpander-actual-2.jpg","Images/xpander-actual-3.jpg","Images/xpander-actual-4.jpg","Images/xpander-actual-5.jpg","Images/xpander-actual-6.jpg"];
+    }
+    return photos;
+}
+async function loadPublicVehicles(){
+    const grid=document.getElementById("publicVehicleGrid");
+    if(!grid)return;
+    try{
+        const {data,error}=await jbxPublicDb.from("vehicles")
+            .select("id,name,make,model,year,transmission,seating_capacity,fuel_type,daily_rate,weekly_rate,monthly_rate,image_url,image_urls,description")
+            .eq("is_active",true).order("created_at",{ascending:true});
+        if(error)throw error;
+        const vehicles=data||[];
+        if(!vehicles.length){grid.innerHTML='<p class="note">No vehicles are currently listed. Please contact us for availability.</p>';return;}
+        publicVehicleGalleries={};
+        grid.innerHTML=vehicles.map(vehicle=>{
+            const photos=vehiclePhotoList(vehicle);
+            const key=String(vehicle.id).replace(/[^a-zA-Z0-9_-]/g,"");
+            publicVehicleGalleries[key]=photos;
+            const primary=photos[0]||(String(vehicle.name||"").toLowerCase().includes("vios")?"Images/vios.png":String(vehicle.name||"").toLowerCase().includes("xpander")?"Images/xpander-gray.png":"");
+            const make=escapeVehicleText(vehicle.make||vehicle.name||"JBX").toUpperCase();
+            const model=escapeVehicleText(vehicle.model||vehicle.name||"Vehicle").toUpperCase();
+            const year=vehicle.year?`${escapeVehicleText(vehicle.year)} `:"";
+            const specs=[];
+            if(vehicle.seating_capacity)specs.push(`<li><i class="fa-solid fa-users"></i> ${escapeVehicleText(vehicle.seating_capacity)} Seater</li>`);
+            if(vehicle.transmission)specs.push(`<li><i class="fa-solid fa-gear"></i> ${escapeVehicleText(vehicle.transmission)}</li>`);
+            if(vehicle.fuel_type)specs.push(`<li><i class="fa-solid fa-gas-pump"></i> ${escapeVehicleText(vehicle.fuel_type)}</li>`);
+            const photoButton=photos.length?`<button class="view-btn" type="button" onclick="openPopup('${key}')">View Actual Car${photos.length>1?` (${photos.length} photos)`:""}</button>`:"";
+            return `<div class="car-card">
+                ${primary?`<img src="${escapeVehicleText(primary)}" alt="${year}${make} ${model}" loading="lazy">`:`<div class="car-image-placeholder">${make} ${model}</div>`}
+                <div class="info"><h3>${make}</h3><h1>${model}</h1><h4>${year}${escapeVehicleText(vehicle.name||"")}</h4>
+                <ul>${specs.join("")}</ul><div class="price">₱${Number(vehicle.daily_rate||0).toLocaleString("en-PH")} / 24HRS</div>${photoButton}</div>
+            </div>`;
+        }).join("");
+    }catch(error){
+        console.error("Could not load JBX vehicles:",error);
+        grid.innerHTML='<p class="note">Vehicle listings are temporarily unavailable. Please contact us for current rates and availability.</p>';
+    }
+}
 
 function createThumbnails(){
 
@@ -366,6 +396,10 @@ if(reviewForm){
             if(reviewFormMessage){reviewFormMessage.textContent="Please select a rating and enter a review between 3 and 1,000 characters.";reviewFormMessage.style.display="block";}
             return;
         }
+        if(!publishConsent){
+            if(reviewFormMessage){reviewFormMessage.textContent="Please agree to publication of your review with your name before submitting.";reviewFormMessage.style.display="block";}
+            return;
+        }
         if(submitButton){submitButton.disabled=true;submitButton.textContent="Submitting...";}
         if(reviewFormMessage){reviewFormMessage.textContent="Submitting your review...";reviewFormMessage.style.display="block";}
         try{
@@ -417,6 +451,7 @@ if(reviewFormWrap){
 document.addEventListener("DOMContentLoaded",()=>{
     loadReviews();
     checkReviewLink();
+    loadPublicVehicles();
 });
 
 /* ================================
