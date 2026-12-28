@@ -356,6 +356,7 @@ if(reviewForm){
         event.preventDefault();
         const rating=Number(document.getElementById("reviewRating")?.value);
         const review=document.getElementById("reviewText")?.value.trim()||"";
+        const publishConsent=!!document.getElementById("reviewPublishConsent")?.checked;
         const submitButton=reviewForm.querySelector(".submit-review-btn");
         if(!activeReviewToken){
             if(reviewFormMessage){reviewFormMessage.textContent="A valid private renter invitation is required.";reviewFormMessage.style.display="block";}
@@ -371,7 +372,8 @@ if(reviewForm){
             const {error}=await reviewDb.rpc("submit_customer_review",{
                 p_token:activeReviewToken,
                 p_rating:rating,
-                p_review_text:review
+                p_review_text:review,
+                p_consent_to_publish:publishConsent
             });
             if(error)throw error;
             if(reviewFormMessage)reviewFormMessage.textContent="Thank you! Your verified review has been submitted for approval.";
